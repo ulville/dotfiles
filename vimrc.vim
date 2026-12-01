@@ -63,7 +63,7 @@ set cursorline
 syntax on
 
 " if linux console don't use weird unicode chars
-if $TERM == linux
+if $TERM == "linux"
     set listchars=tab:> ,trail:@,extends:},precedes:{,nbsp:_,space:·
 endif
 
@@ -175,10 +175,14 @@ nnoremap <leader>e :NERDTreeToggle<CR>
 
 " VimWiki Settings
 """""""""""""""""""""""""""""""""""
-let g:vimwiki_list = [{'path': $NOTE_DIR,
-                      \ 'syntax': 'markdown',
-                      \ 'ext': 'md',
-                      \ 'listsyms': ' .oOx'}]
+let g:vimwiki_list = [
+            \    {
+            \        'path'    : $NOTE_DIR,
+            \        'syntax'  : 'markdown',
+            \        'ext'     : 'md',
+            \        'listsyms': ' .oOx'
+            \    }
+            \]
 let g:vimwiki_global_ext = 0
 
 
@@ -186,12 +190,13 @@ let g:vimwiki_global_ext = 0
 """""""""""""""""""""""""""""""""""
 let g:fzf_vim = {} " initialize fzf.vim
 " let g:fzf_vim.preview_window = ['right,50%', 'ctrl-.']
-let g:fzf_layout = {'window': {
-            \          'width': 0.9,
-            \          'height': 0.6,
-            \          'border': 'rounded'
-            \     }
-            \ }
+let g:fzf_layout = {
+            \    'window': {
+            \        'width': 0.9,
+            \        'height': 0.6,
+            \        'border': 'rounded'
+            \    }
+            \}
 
 " FZF Key Maps
 """""""""""""""""""""""""""""""""""

@@ -64,7 +64,7 @@ syntax on
 
 " if linux console don't use weird unicode chars
 if $TERM == "linux"
-    set listchars=tab:> ,trail:@,extends:},precedes:{,nbsp:_,space:·
+    set listchars=tab:>\ ,trail:@,extends:},precedes:{,nbsp:_,space:·
 endif
 
 " GVim Specific

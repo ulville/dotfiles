@@ -37,7 +37,7 @@ bind "set menu-complete-display-prefix on"
 
 # Who added these to my precious profile ...
 
-if [ -r "$HOME/.cargo/env" ] then
+if [ -r "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+THIS="${BASH_SOURCE[0]}"
+THIS_REPO="$(cd -- "${THIS%/*}" &>/dev/null && pwd)"
+DATE="$(date +%Y%m%d%H%M%S)"
+
+targets=();                     links=()
+targets[0]='bash_profile.bash'; links[0]='.bash_profile'
+targets[1]='bashrc.bash';       links[1]='.bashrc'
+targets[2]='bashrc.d';          links[2]='.bashrc.d'
+targets[3]='nvim';              links[3]='.config/nvim'
+targets[4]='vimrc.vim';         links[4]='.vimrc'
+
+backups="$THIS_REPO/backups"
+mkdir -p "$backups"
+
+short() {
+    local path="$1"
+    printf '%s' ${path/#$HOME/\~}
+}
+
+for i in "${!targets[@]}"; do
+    # if for some reason links[i] is empty we delete every file in our home :S
+    if [[ -z "${links[i]}" ]]; then
+        echo "[CAUTION!] links[@] array does not contain a value for $i. Abort"
+        exit 1
+    fi
+    target="$THIS_REPO/${targets[i]}"
+    linkpath="$HOME/${links[i]}"
+    bak="${backups}/${DATE}_${targets[i]}"
+
+    if [[ -e "$linkpath" ]]; then
+        echo "${links[i]} exists. Creating a backup: $(short $bak)"
+
+        cp -r "$linkpath" "$bak"
+        rm -r "$linkpath"
+    fi
+
+    ln -s "$target" "$linkpath"
+
+    if [[ "$?" == 0 ]]; then
+        echo "'$(short $linkpath)' -> '$(short $target)'"
+    else
+        echo "failed to create symlink '$(short $linkpath)'"
+    fi
+done

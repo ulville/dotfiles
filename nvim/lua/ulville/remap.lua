@@ -33,10 +33,10 @@ vim.keymap.set('n', '<leader>cx', ':ColorPrev<CR>')
 vim.keymap.set({'n','v'}, '<leader>ws', ':set list!<CR>')
 
 -- Toggle colorcolumn
-vim.keymap.set({'n','i'}, '<leader><',
+vim.keymap.set({'n','i'}, '<c-<>',
     function()
-        if (vim.opt.colorcolumn._value == '') then
-            vim.opt.colorcolumn = '81' 
+        if (vim.opt.colorcolumn["_value"] == '') then
+            vim.opt.colorcolumn = '81'
             print('set colorcolumn=81')
         else
             vim.opt.colorcolumn = ''

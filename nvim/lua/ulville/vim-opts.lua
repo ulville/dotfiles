@@ -23,6 +23,10 @@ vim.opt.listchars = string.format(
     n2c(0x21a6), n2c(0x00b7), n2c(0x203a), n2c(0x27e9), n2c(0x27e8), n2c(0x2423)
 )
 
+if vim.env.TERM == "linux" then
+    vim.opt.listchars = "tab:> ,space:·,trail:@,extends:},precedes:{,nbsp:_"
+end
+
 
 vim.cmd.colorscheme "catppuccin-nvim"
 

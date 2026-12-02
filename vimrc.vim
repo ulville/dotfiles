@@ -128,8 +128,8 @@ func! ToggleColorColumn()
     endif
 endfunc
 
-nnoremap <leader>< :call ToggleColorColumn()<CR>
-nnoremap <leader><< :set colorcolumn=
+nnoremap <c-<> :call ToggleColorColumn()<CR>
+nnoremap <c-<><c-<> :set colorcolumn=
 
 
 """< Toggle background >"""""""""""""""""""""""""""""""""""""""""""""

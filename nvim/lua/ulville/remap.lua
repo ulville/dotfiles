@@ -44,6 +44,8 @@ vim.keymap.set({'n','i'}, '<c-<>',
         end
     end
 )
+vim.keymap.set({'n','i'}, '<c-<><c-<>', ':set colorcolumn=')
+
 
 -- CD into current files directory
 vim.keymap.set('n', '<leader>cd', ':cd %:p:h<CR>')

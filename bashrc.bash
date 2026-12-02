@@ -93,7 +93,9 @@ init_bash_prompt() {
     fi
 }
 
-init_bash_prompt
+if [[ "$OS" != "Windows_NT" ]]; then # on windows bash use default prompt. cute
+    init_bash_prompt
+fi
 
 
 # TERM DEPENDENT OPTIONS :::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -119,6 +121,9 @@ if [[ -n "$TERMUX_VERSION" ]]; then
     }
     _BannerCmd="termux_banner"
 fi
+if [[ "$OS" == "Windows_NT" ]]; then
+    _BannerArgs=()
+fi
 
 
 # SHELL SESSION BANNER DEPENDING ON THE TERMINAL TYPE ::::::::::::::::::::::::::
@@ -135,8 +140,15 @@ unset -f termux_banner
 # SHOW HOW MANY DAYS YOU HAVE SURVIVED IN THIS LIFE ::::::::::::::::::::::::::::
 
 export DIL_BIRTHDAY="19940101"
+# TODO: Make it a function in .bashrc.d
 if [[ -x $USER_SCRIPTS_DIR/days-in-life ]]; then
     $USER_SCRIPTS_DIR/days-in-life -m
+fi
+
+# ON WINDOWS BASH UNIXIFY PATHS ::::::::::::::::::::::::::::::::::::::::::::::::
+
+if [[ "$OS" == "Windows_NT" ]]; then
+    NOTE_DIR="$(cygpath -u $NOTE_DIR)"
 fi
 
 

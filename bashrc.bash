@@ -145,12 +145,6 @@ if [[ -x $USER_SCRIPTS_DIR/days-in-life ]]; then
     $USER_SCRIPTS_DIR/days-in-life -m
 fi
 
-# ON WINDOWS BASH UNIXIFY PATHS ::::::::::::::::::::::::::::::::::::::::::::::::
-
-if [[ "$OS" == "Windows_NT" ]]; then
-    NOTE_DIR="$(cygpath -u $NOTE_DIR)"
-fi
-
 
 # THESE ARE ADDED BY OTHER PROGRAMS WITHOUT MY CONSENT... ::::::::::::::::::::::
 

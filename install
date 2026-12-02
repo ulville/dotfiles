@@ -11,6 +11,20 @@ targets[2]='bashrc.d';          links[2]='.bashrc.d'
 targets[3]='nvim';              links[3]='.config/nvim'
 targets[4]='vimrc.vim';         links[4]='.vimrc'
 
+if [[ "$OS" == "Windows_NT" ]]; then
+    # On windows nvim config is in ~\AppData\Local\nvim so we add it
+    # But in bash it uses .config/nvim so we don't remove it
+    targets[5]='nvim'; links[5]='AppData/Local/nvim'
+
+    # Msys2 Bash (what Git Bash uses) does not create symlinks by default,
+    # unless the option is checked during installation. Instead it simply copies
+    # the target to given linkname.
+    # https://github.com/git-for-windows/git/issues/3122#issuecomment-800915597
+
+    # To be able to create symlinks, we set this.
+    export MSYS=winsymlinks:nativestrict
+fi
+
 backups="$THIS_REPO/backups"
 mkdir -p "$backups"
 

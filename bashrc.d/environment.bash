@@ -64,3 +64,8 @@ export USER_SCRIPTS_DIR
 export BASH_LIB_DIR="$USER_SCRIPTS_DIR/lib"
 
 
+# On Windows MSYS2 Bash (Git Bash) allow creating symlinks
+if [[ "$OS" == "Windows_NT" ]]; then
+    export MSYS=winsymlinks:nativestrict
+fi
+

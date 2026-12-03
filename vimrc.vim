@@ -34,6 +34,7 @@ Plug 'dracula/vim',    { 'as': 'dracula' }
 Plug 'https://codeberg.org/lifepillar/vim-solarized8'
 Plug 'joshdick/onedark.vim', { 'as': 'onedark' }
 Plug 'morhetz/gruvbox'
+Plug 'oxidescheme/vim'
 Plug 'rose-pine/vim',  { 'as': 'rose-pine' }
 Plug 'tomasiser/vim-code-dark',   { 'as': 'code-dark' }
 Plug 'tssm/c64-vim-color-scheme', { 'as': 'c46' }
@@ -59,6 +60,7 @@ set tabstop=4 softtabstop=0 expandtab shiftwidth=4 smarttab
 set termguicolors
 set wildmenu
 set wildoptions=pum
+set wildmode=full
 set cursorline
 syntax on
 

@@ -67,6 +67,8 @@ syntax on
 " if linux console don't use weird unicode chars
 if $TERM == "linux"
     set listchars=tab:>\ ,trail:@,extends:},precedes:{,nbsp:_,space:·
+    set notermguicolors
+    set nocursorline
 endif
 
 " GVim Specific
@@ -210,6 +212,9 @@ nnoremap <leader>fc :Colors<CR>
 " # Set Color Scheme
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 colorscheme gruber-darker
+if $TERM == "linux"
+    colorscheme default
+endif
 
 
 " EOF
